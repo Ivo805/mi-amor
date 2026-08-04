@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amor ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#ffeef5,#ffd6e7);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+    position:relative;
+    width:90%;
+    max-width:800px;
+}
+
+h1{
+    color:#d81b60;
+    font-size:55px;
+    text-shadow:2px 2px 8px rgba(255,255,255,.8);
+    margin-bottom:35px;
+}
+
+button{
+    background:#ff4081;
+    color:white;
+    border:none;
+    padding:18px 40px;
+    font-size:22px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#e91e63;
+}
+
+.mensaje{
+    margin-top:35px;
+    background:rgba(255,255,255,.9);
+    padding:30px;
+    border-radius:20px;
+    font-size:22px;
+    color:#6a1b4d;
+    line-height:1.7;
+    display:none;
+    animation:aparecer 1s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    position:fixed;
+    top:-40px;
+    color:#ff2d75;
+    animation:fall linear forwards;
+    user-select:none;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>❤️ Feliz 1 año y 9 meses mi amorcito ❤️</h1>
+
+<button onclick="mostrarMensaje()">
+Haz click aquí, mi amooooor
+</button>
+
+<div class="mensaje" id="mensaje">
+
+Mi amor, otro mes más a tu lado, otro mes en el que seguimos juntos, otro mes donde me encuentro al lado del amor de mi vida, otro mes donde soy feliz gracias a ti.
+
+<br><br>
+
+Mi amor, tengo tanto por agradecerte, tantas cosas que has hecho por mí, eres una chica espectacular, tan amorosa, tan hermosa, muy perfecta para mí.
+
+<br><br>
+
+Te amo con todo mi corazón, mi amor. Que sean muchos meses más a tu lado, estando junto a ti, junto a la mujer que más amo, tenlo siempre presente, mi amor.
+
+<br><br>
+
+❤️❤️ <b>TE AMOOO</b> ❤️❤️
+
+</div>
+
+</div>
+
+<script>
+
+function mostrarMensaje(){
+    document.getElementById("mensaje").style.display="block";
+}
+
+function crearCorazon(){
+
+    const corazon=document.createElement("div");
+    corazon.classList.add("heart");
+
+    corazon.innerHTML="❤️";
+
+    corazon.style.fontSize=(18+Math.random()*22)+"px";
+
+    if(Math.random()<0.5){
+        corazon.style.left=(Math.random()*12)+"%";
+    }else{
+        corazon.style.left=(88+Math.random()*12)+"%";
+    }
+
+    corazon.style.animationDuration=(5+Math.random()*4)+"s";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },9000);
+
+}
+
+setInterval(crearCorazon,180);
+
+</script>
+
+</body>
+</html>
